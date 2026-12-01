@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style22.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+      crossorigin="anonymous"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+      crossorigin="anonymous"
+    ></script>
+    <title>PawPulse</title>
+  </head>
+  <body>
+    <!-- --------------------------------NAVBAR-------------------------------------------- -->
+    <nav class="navbar sm:navbar-expand bg-1 fg-2">
+      <div class="container-fluid">
+        <button
+          class="btn-icon navbar-toggler"
+          type="button"
+          data-bs-toggle="drawer"
+          data-bs-target="#navbarNavAltMarkup"
+          aria-controls="navbarNavAltMarkup"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+        <dialog
+          class="drawer drawer-end"
+          tabindex="-1"
+          id="navbarNavAltMarkup"
+          aria-labelledby="navbarNavAltMarkupLabel"
+        >
+          <div class="drawer-header">
+            <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="drawer"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="drawer-body">
+            <div class="nav nav-pills navbar-nav">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+              <a class="nav-link" href="#">Features</a>
+              <a class="nav-link" href="#">Pricing</a>
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+    <!-- Main -->
+    <div class="maingrid grid text-center grid-cols-2">
+      <div class="girdboxes">
+        <p id="text1">Bengaluru's street animal network</p>
+        <div id="textdiv">
+          <p id="big">
+            See an animal in trouble? Help gets there faster when neighbours
+            connect.
+          </p>
+          <p id="text3">
+            Report an injured, abandoned or hungry street animal in under a
+            minute. Get calm first-aid guidance while a nearby volunteer or NGO
+            responds.
+          </p>
+          <span>
+            <button id="report"><p>Report an animal</p></button></span
+          >
+          <span>
+            <button><p id="volunteer">Become a volunteer</p></button></span
+          >
+        </div>
+      </div>
+      <div class="girdboxes">
+        <div id="div21">
+          <img
+            src="https://th.bing.com/th/id/OIP.XcfYEW4bV6qoNO24GpMLYwHaF7?w=123&h=108&c=7&qlt=90&bgcl=8f00d5&r=0&o=6&dpr=1.3&pid=13.1"
+            alt=""
+          />
+          <p>Put a smile on other's face</p>
+        </div>
+      </div>
+    </div>
+    <!-- Workingggggg -->
+    <div id="working1">
+      <h1>How PawPulse works</h1>
+      <p>Three steps from "someone should help" to "someone is helping".</p>
+    </div>
+    <div class="working2 grid text-center grid-cols-3">
+      <div id="working_box1">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          fill="currentColor"
+          class="bi bi-1-circle-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M9.283 4.002H7.971L6.072 5.385v1.271l1.834-1.318h.065V12h1.312z"
+          />
+        </svg>
+        <h3>Report it</h3>
+        <p>
+          Add a photo, drop a pin, pick an urgency level and describe what you
+          see. The report appears on the neighbourhood map straight away.
+        </p>
+      </div>
+      <div id="working_box2">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          fill="currentColor"
+          class="bi bi-2-circle-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.646 6.24c0-.691.493-1.306 1.336-1.306.756 0 1.313.492 1.313 1.236 0 .697-.469 1.23-.902 1.705l-2.971 3.293V12h5.344v-1.107H7.268v-.077l1.974-2.22.096-.107c.688-.763 1.287-1.428 1.287-2.43 0-1.266-1.031-2.215-2.613-2.215-1.758 0-2.637 1.19-2.637 2.402v.065h1.271v-.07Z"
+          />
+        </svg>
+        <h3>Get guidance</h3>
+        <p>
+          The AI assistant explains what to do in the first few minutes and who
+          to contact, in English, Kannada or Hindi.
+        </p>
+      </div>
+      <div id="working_box3">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="50"
+          height="50"
+          fill="currentColor"
+          class="bi bi-3-circle-fill"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-8.082.414c.92 0 1.535.54 1.541 1.318.012.791-.615 1.36-1.588 1.354-.861-.006-1.482-.469-1.54-1.066H5.104c.047 1.177 1.05 2.144 2.754 2.144 1.653 0 2.954-.937 2.93-2.396-.023-1.278-1.031-1.846-1.734-1.916v-.07c.597-.1 1.505-.739 1.482-1.876-.03-1.177-1.043-2.074-2.637-2.062-1.675.006-2.59.984-2.625 2.12h1.248c.036-.556.557-1.054 1.348-1.054.785 0 1.348.486 1.348 1.195.006.715-.563 1.237-1.342 1.237h-.838v1.072h.879Z"
+          />
+        </svg>
+        <h3>Volunteers respond</h3>
+        <p>
+          Nearby volunteers and NGOs mark the report Taken, then Resolved, so
+          everyone can see whether help is already on the way.
+        </p>
+      </div>
+    </div>
+    <!-- procedure -->
+    <div id="prodivcontainer">
+      <div class="container text-center prohead">
+        <div class="row proheadjr">
+          <div class="col prodiv1">
+            <p id="aid">&nbsp;&nbsp;AI first-aid assistant</p>
+            <h1>Know what to do in the first five minutes</h1>
+            <p id="aidpara">
+              Ask in your own words. The assistant gives safe, simple steps and
+              points you to the right vet, NGO or helpline. It can also help
+              volunteers write clear reports and campaign posts.
+            </p>
+            <p id="caution">
+              &nbsp&nbsp&nbspImportant: the assistant gives general guidance
+              only and is not a vet.In an &nbsp&nbspemergency, call a vet or an
+              animal helpline.
+            </p>
+          </div>
+          <div class="col prodiv2">
+            <img src="img1.jpeg" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ON PAPER -->
+    <section class="home">
+      <h2>Looking for a home</h2>
+      <p>Adopt for life, or foster until a forever family appears.</p>
+      <a href="adopt.html">See all animals</a>
+
+      <div class="cards">
+        <div class="card">
+          <img
+            src="https://th.bing.com/th/id/OIP.XcfYEW4bV6qoNO24GpMLYwHaF7?w=123&h=108&c=7&qlt=90&bgcl=8f00d5&r=0&o=6&dpr=1.3&pid=13.1"
+            alt="Dog"
+          />
+          <h3>Name</h3>
+          <p>Dog · 2 yrs · vaccinated</p>
+          <span class="tag">Adopt</span>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://th.bing.com/th/id/OIP.XcfYEW4bV6qoNO24GpMLYwHaF7?w=123&h=108&c=7&qlt=90&bgcl=8f00d5&r=0&o=6&dpr=1.3&pid=13.1"
+            alt="Cat"
+          />
+          <h3>Name</h3>
+          <p>Cat · 1 yr · sterilised</p>
+          <span class="tag">Foster</span>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://th.bing.com/th/id/OIP.XcfYEW4bV6qoNO24GpMLYwHaF7?w=123&h=108&c=7&qlt=90&bgcl=8f00d5&r=0&o=6&dpr=1.3&pid=13.1"
+            alt="Puppy"
+          />
+          <h3>Name</h3>
+          <p>Puppy · 3 months · needs a foster</p>
+          <span class="tag">Foster</span>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

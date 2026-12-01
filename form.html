@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report an Animal | PawPulse</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #14171c;
+        color: #fff4e8;
+        font-family: Arial, sans-serif;
+      }
+
+      #formcontainer {
+        max-width: 37.5rem;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+      }
+
+      .subtitle {
+        margin: 0 0 20px;
+        color: #b8c0cc;
+      }
+
+      form {
+        background: #1f242c;
+        border: 1px solid #333a45;
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      label,
+      legend {
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      input[type="file"],
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        font-size: 16px;
+        font-family: inherit;
+        color: #fff4e8;
+        background: #14171c;
+        border: 1px solid #5f7ba8;
+        border-radius: 12px;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      select {
+        height: 48px;
+      }
+
+      #preview {
+        display: none;
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      #map {
+        width: 100%;
+        height: 300px;
+        border-radius: 12px;
+      }
+
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 2px solid #333a45;
+        border-radius: 12px;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      .radio-option input {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+      }
+
+      button {
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      #useLocation {
+        align-self: flex-start;
+        padding: 10px 20px;
+        background: #1f242c;
+        color: #5eead4;
+        border: 2px solid #5eead4;
+      }
+
+      #submitBtn {
+        height: 52px;
+        background: #ffc93c;
+        color: #14171c;
+        border: 0;
+      }
+
+      #submitBtn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .error {
+        color: #f5b5aa;
+        font-size: 14px;
+        min-height: 1em;
+      }
+
+      #thankyou {
+        display: none;
+        background: #1f242c;
+        border: 1px solid #333a45;
+        border-radius: 20px;
+        padding: 24px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="formcontainer">
+      <h1>Report an animal</h1>
+      <p class="subtitle">Takes about a minute. Fields marked * are required.</p>
+
+      <form id="reportForm" novalidate>
+        <div class="field">
+          <label for="name">Your name *</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" />
+          <span class="error" id="nameError"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Contact number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" />
+          <span class="error" id="phoneError"></span>
+        </div>
+
+        <div class="field">
+          <label for="type">What kind of animal? *</label>
+          <select id="type" name="type">
+            <option value="">Select</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="cow">Cow or other livestock</option>
+            <option value="bird">Bird</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="error" id="typeError"></span>
+        </div>
+
+        <div class="field">
+          <label for="photo">Photo *</label>
+          <input type="file" id="photo" name="photo" accept="image/*" />
+          <img id="preview" alt="Selected photo preview" />
+          <span class="error" id="photoError"></span>
+        </div>
+
+        <div class="field">
+          <label for="location">Location *</label>
+          <input type="text" id="location" name="location" placeholder="Street or landmark" />
+          <button type="button" id="useLocation">Use my location</button>
+          <div id="map"></div>
+          <input type="hidden" id="lat" name="lat" />
+          <input type="hidden" id="lng" name="lng" />
+          <span class="error" id="locationError"></span>
+        </div>
+
+        <fieldset>
+          <legend>How urgent is it? *</legend>
+          <label class="radio-option">
+            <input type="radio" name="urgency" value="low" /> Can wait: hungry or thirsty, no visible injury
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="urgency" value="medium" /> Needs help soon: limping, sick or abandoned
+          </label>
+          <label class="radio-option" style="border-color: #b83a2a">
+            <input type="radio" name="urgency" value="high" /> Urgent: bleeding, hit by a vehicle or trapped
+          </label>
+          <span class="error" id="urgencyError"></span>
+        </fieldset>
+
+        <div class="field">
+          <label for="description">What do you see? *</label>
+          <textarea id="description" name="description" rows="4" placeholder="Describe the animal and its condition"></textarea>
+          <span class="error" id="descriptionError"></span>
+        </div>
+
+        <button type="submit" id="submitBtn">Send report</button>
+      </form>
+
+      <div id="thankyou">
+        <h2>Thank you!</h2>
+        <p>Your report has been received. A volunteer will pick it up soon.</p>
+        <p>For a life-threatening emergency, also call a vet or your local animal helpline.</p>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- MAP ---------- */
+      var map = L.map("map").setView([12.9716, 77.5946], 13);
+
+      L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+        { attribution: "© OpenStreetMap contributors © CARTO" }
+      ).addTo(map);
+
+      var marker = L.marker([12.9716, 77.5946], { draggable: true }).addTo(map);
+
+      function saveCoords(lat, lng) {
+        document.getElementById("lat").value = lat;
+        document.getElementById("lng").value = lng;
+      }
+      saveCoords(12.9716, 77.5946);
+
+      marker.on("dragend", function () {
+        var pos = marker.getLatLng();
+        saveCoords(pos.lat, pos.lng);
+      });
+
+      map.on("click", function (e) {
+        marker.setLatLng(e.latlng);
+        saveCoords(e.latlng.lat, e.latlng.lng);
+      });
+
+      document.getElementById("useLocation").addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          alert("Your browser does not support location.");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (p) {
+            var lat = p.coords.latitude;
+            var lng = p.coords.longitude;
+            map.setView([lat, lng], 17);
+            marker.setLatLng([lat, lng]);
+            saveCoords(lat, lng);
+          },
+          function () {
+            alert("Could not get your location. Please drag the pin instead.");
+          }
+        );
+      });
+
+      /* ---------- PHOTO PREVIEW ---------- */
+      var photo = document.getElementById("photo");
+      var preview = document.getElementById("preview");
+
+      photo.addEventListener("change", function () {
+        var file = photo.files[0];
+        document.getElementById("photoError").textContent = "";
+        if (!file) {
+          preview.style.display = "none";
+          return;
+        }
+        if (!file.type.startsWith("image/")) {
+          document.getElementById("photoError").textContent = "Please choose an image file.";
+          photo.value = "";
+          preview.style.display = "none";
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          document.getElementById("photoError").textContent = "Image must be under 5 MB.";
+          photo.value = "";
+          preview.style.display = "none";
+          return;
+        }
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+      });
+
+      /* ---------- VALIDATION + SUBMIT ---------- */
+      var form = document.getElementById("reportForm");
+
+      function setError(id, message) {
+        document.getElementById(id).textContent = message;
+        return message !== "";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById("name").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var type = document.getElementById("type").value;
+        var location = document.getElementById("location").value.trim();
+        var description = document.getElementById("description").value.trim();
+        var urgency = form.querySelector('input[name="urgency"]:checked');
+
+        var hasError = false;
+        hasError = setError("nameError", name ? "" : "Please enter your name.") || hasError;
+        hasError = setError("phoneError", /^[0-9]{10}$/.test(phone) ? "" : "Enter a valid 10-digit number.") || hasError;
+        hasError = setError("typeError", type ? "" : "Please select an animal.") || hasError;
+        hasError = setError("photoError", photo.files[0] ? "" : "Please add a photo.") || hasError;
+        hasError = setError("locationError", location ? "" : "Please enter a location.") || hasError;
+        hasError = setError("urgencyError", urgency ? "" : "Please choose urgency.") || hasError;
+        hasError = setError("descriptionError", description ? "" : "Please describe what you see.") || hasError;
+
+        if (hasError) return;
+
+        // Ye object database mein save hoga (status hamesha "open" se shuru)
+        var report = {
+          name: name,
+          phone: phone,
+          type: type,
+          location: location,
+          lat: document.getElementById("lat").value,
+          lng: document.getElementById("lng").value,
+          urgency: urgency.value,
+          description: description,
+          status: "open",
+          createdAt: new Date().toISOString(),
+        };
+        console.log("Report ready to save:", report);
+        // TODO: yahan Firebase/Supabase mein save karna hai (photo storage mein upload karke uska link daalna)
+
+        document.getElementById("submitBtn").disabled = true;
+        form.style.display = "none";
+        document.getElementById("thankyou").style.display = "block";
+      });
+    </script>
+  </body>
+</html>

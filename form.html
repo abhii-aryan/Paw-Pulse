@@ -6,6 +6,10 @@
     <title>Report an Animal | PawPulse</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.7/firebase-database.js"></script>
+    <script src="form.js"></script>
+    
     <style>
       body {
         margin: 0;
@@ -351,11 +355,18 @@
           createdAt: new Date().toISOString(),
         };
         console.log("Report ready to save:", report);
-        // TODO: yahan Firebase/Supabase mein save karna hai (photo storage mein upload karke uska link daalna)
-
-        document.getElementById("submitBtn").disabled = true;
-        form.style.display = "none";
-        document.getElementById("thankyou").style.display = "block";
+        var submitButton = document.getElementById("submitBtn");
+        submitButton.disabled = true;
+        window.saveReport(report)
+          .then(function () {
+            form.style.display = "none";
+            document.getElementById("thankyou").style.display = "block";
+          })
+          .catch(function (error) {
+            console.error("Unable to save report:", error);
+            alert("Unable to send your report. Please try again.");
+            submitButton.disabled = false;
+          });
       });
     </script>
   </body>

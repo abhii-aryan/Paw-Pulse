@@ -49,7 +49,8 @@
   margin-left: 24%;
   margin-top: 1rem;
 }
-.maingrid button {
+.maingrid button,
+.maingrid a#report {
   border: 3px solid white;
   border-radius: 25px;
   padding: 0.8rem 1.4rem;
@@ -57,8 +58,10 @@
   background-color: transparent;
 }
 #report {
+  display: inline-block;
   background: cyan;
   color: black;
+  text-decoration: none;
 }
 #div21 {
   background: #1f242c;
@@ -323,7 +326,8 @@ body {
   #text3 {
     font-size: 0.95rem;
   }
-  .maingrid button {
+  .maingrid button,
+  .maingrid a#report {
     padding: 0.7rem 1.1rem;
     margin: 0.5rem 0.25rem;
   }

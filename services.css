@@ -1,0 +1,92 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #14171c;
+  color: #fff4e8;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 5%;
+  background: #1f242c;
+}
+.topnav a {
+  color: #fff4e8;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navlinks {
+  display: flex;
+  gap: 0.25rem;
+}
+.navlinks a {
+  padding: 0.5rem 0.8rem;
+  border-radius: 20px;
+}
+.navlinks a.active {
+  background: #2a323d;
+  color: #ffd98a;
+}
+
+/* ---------- Services ---------- */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+h2 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+.intro,
+.services-cta {
+  color: #b8c0cc;
+}
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.service {
+  border-radius: 28px;
+  padding: 2rem;
+  color: black;
+  line-height: 1.6;
+}
+.service h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+.service ul {
+  margin-top: 0.8rem;
+  padding-left: 1.2rem;
+}
+.rescue { background: #ff8a7a; }
+.shelter { background: #ffc93c; }
+.adoption { background: #2ec4b6; }
+.vaccine { background: #b9a7ff; }
+.services-cta a {
+  color: #5eead4;
+  font-weight: bold;
+  text-decoration: none;
+}
+.icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.8rem;
+  fill: none;
+  stroke: black;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
